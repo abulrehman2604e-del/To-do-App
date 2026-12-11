@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To do list</title>
+    <style>
+        /* Colors used across the app (change them here) */
+        :root {
+            --bg: #121212;
+            --card: #1e1e1e;
+            --input: #2a2a2a;
+            --border: #3a3a3a;
+            --text: #f1f1f1;
+            --muted: #9a9a9a;
+            --accent: #6c63ff;
+            --danger: #ef4444;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg);
+            font-family: "Segoe UI", system-ui, sans-serif;
+            padding: 20px;
+        }
+
+        /* Main card */
+        .box {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            width: 100%;
+            max-width: 420px;
+            padding: 28px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .heading {
+            font-family: monospace;
+            text-align: center;
+            color: var(--text);
+            margin: 0 0 22px;
+            font-size: 1.9rem;
+        }
+
+        /* Input and button sit on one row */
+        .add-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            background-color: var(--input);
+            border: 1px solid var(--border);
+            outline: none;
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: var(--text);
+            font-size: 1rem;
+        }
+        input:focus { border-color: var(--accent); }
+        ::-webkit-input-placeholder { color: var(--muted); }
+        ::placeholder { color: var(--muted); }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .add-btn {
+            background-color: var(--accent);
+            color: white;
+            padding: 0 18px;
+        }
+        .add-btn:hover { background-color: #574fd6; }
+
+        /* Task list */
+        #taskContainer {
+            list-style: none;
+            margin: 22px 0 0;
+            padding: 0;
+            color: var(--text);
+        }
+
+        #taskContainer li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background-color: var(--input);
+            border-left: 4px solid var(--accent);
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            word-break: break-word;
+        }
+
+        .delete-btn {
+            background-color: transparent;
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+        .delete-btn:hover {
+            background-color: var(--danger);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1 class="heading">To do list</h1>
+
+        <!-- Input and Add button are now in one row -->
+        <div class="add-row">
+            <input type="text" placeholder="Type your task here" id="taskName">
+            <button class="add-btn" onclick="addTask()">Add Task</button>
+        </div>
+
+        <!-- The list now lives inside the card -->
+        <ul id="taskContainer"></ul>
+    </div>
+
+    <script>
+        let tasks = JSON.parse(localStorage.getItem("Tasks"))||[];
+        function addTask(){
+            let input = document.getElementById("taskName").value;
+            tasks.push(input);
+            localStorage.setItem("Tasks", JSON.stringify(tasks));
+
+            DisplayTasks();
+
+        }
+        function DisplayTasks(){
+                document.getElementById("taskContainer").innerHTML="";
+            tasks.forEach((name,index) =>{
+                // only change in the JS: added class="delete-btn" so the button can be styled
+                document.getElementById("taskContainer").innerHTML+=`<li><span>${name}</span> <button class="delete-btn" onclick='deleteTask(${index})'>Delete</button></li>`
+        });
+        }
+        function deleteTask(index){
+            tasks.splice(index,1)
+            localStorage.setItem("Tasks", JSON.stringify(tasks));
+            DisplayTasks();
+        }
+            DisplayTasks();
+
+    </script>
+</body>
+</html>
